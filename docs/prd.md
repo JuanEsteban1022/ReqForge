@@ -48,7 +48,7 @@ Consecuencias:
 
 **El MVP son solo los Must:**
 
-1. Crear una historia con un formulario guiado paso a paso (Como / quiero / para, contexto, reglas de negocio).
+1. Crear una historia con un formulario guiado paso a paso (título, tipo de historia, Como / quiero / para) que se guarda como borrador.
 2. Agregar criterios de aceptación (Dado / Cuando / Entonces) como campo obligatorio.
 3. Agregar casos borde como campo obligatorio.
 4. Validar la "Definición Completa" y bloquear la exportación si falta algo.
@@ -58,7 +58,7 @@ Consecuencias:
 
 | # | Funcionalidad | MoSCoW | Por qué |
 |---|---|---|---|
-| 1 | Crear una historia con un formulario guiado paso a paso (Como / quiero / para, contexto, reglas de negocio) | Must | Es el centro de la propuesta |
+| 1 | Crear una historia con un formulario guiado paso a paso (título, tipo de historia, Como / quiero / para) que se guarda como borrador | Must | Es el centro de la propuesta |
 | 2 | Agregar criterios de aceptación (Dado / Cuando / Entonces) como campo obligatorio | Must | Es parte de la validación de la métrica principal |
 | 3 | Agregar casos borde como campo obligatorio | Must | Es parte de la validación de la métrica principal |
 | 4 | Validar la "Definición Completa" y bloquear la exportación si falta algo | Must | Es la "aduana de calidad"; sin esto no se mide la métrica |
