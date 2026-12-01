@@ -4,7 +4,7 @@
 
 ## Producto
 - Nombre (tentativo): ReqForge
-- En una frase: Una plataforma web de formularios inteligentes, plantillas reutilizables y bloques lógicos que obliga y guía paso a paso a líderes técnicos de equipos pequeños/medianos (3 a 15 devs, sin PO ni Scrum Master) a redactar historias de usuario completas, estandarizadas y libres de ambigüedad antes de pasarlas a desarrollo.
+- En una frase: Una plataforma web de formularios inteligentes, plantillas reutilizables y bloques lógicos que obliga y guía paso a paso a líderes técnicos de equipos pequeños/medianos (2 a 15 devs, sin PO ni Scrum Master) a redactar historias de usuario completas, estandarizadas y libres de ambigüedad antes de pasarlas a desarrollo.
 - Fuentes de verdad, en este orden: `docs/ficha-idea.md` → `docs/prd.md` → `specs/` → `docs/adr/`.
 
 ## Cómo trabajamos

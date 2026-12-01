@@ -14,7 +14,7 @@ Los requerimientos que nacen desde negocio o jefatura llegan ambiguos y sin estr
 
 **Usuario principal:** el Líder Técnico (Tech Lead), Coordinador de Desarrollo o Jefe de Proyecto que:
 
-- trabaja en equipos pequeños o medianos (3 a 15 desarrolladores),
+- trabaja en equipos pequeños o medianos (2 a 15 desarrolladores),
 - opera sin roles ágiles formales (sin Product Owner ni Scrum Master),
 - debe traducir pedidos de gerencia o clientes en tareas ejecutables para su equipo.
 
