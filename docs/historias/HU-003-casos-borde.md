@@ -2,7 +2,7 @@
 
 **Historia:** Como Carlos, jefe de área del proyecto X, quiero responder los casos borde obligatorios del tipo de historia que elegí para que no se olviden escenarios críticos.
 
-**Prioridad:** Must (orden 3 de 5)
+**Prioridad:** Must (orden 3 de 6)
 **Depende de:** HU-001 (el `Tipo de historia` define qué casos borde son obligatorios)
 
 > **Sobre los ejemplos:** los escenarios usan historias de ejemplo ("Registrar cliente nuevo", "Consultar clientes activos") que Carlos escribiría en ReqForge para entregárselas a sus desarrolladores. Son datos de prueba: no son funcionalidades de ReqForge.
@@ -41,9 +41,13 @@ Cada tipo de historia tiene exactamente 3 casos borde obligatorios:
 - Las respuestas del tipo anterior **no se eliminan**: se ocultan al cambiar de tipo y se restauran si vuelve a seleccionarlo.
 - La validación de HU-004 evalúa exclusivamente los casos borde del tipo seleccionado en ese momento.
 
+### Tipo obligatorio para avanzar
+
+- Carlos no puede avanzar al paso de casos borde sin haber elegido el `Tipo de historia`.
+
 ## Pendiente de definir
 
-- Nada por ahora.
+- (Clase 4, `design.md`) Texto exacto de la confirmación al cambiar de tipo.
 
 ## Criterios de aceptación
 
@@ -52,6 +56,12 @@ Escenario: Ver los casos borde obligatorios del tipo seleccionado
   Dado que la historia "Consultar clientes activos" es de tipo "Listado/Reporte"
   Cuando Carlos abre el paso de casos borde
   Entonces ve exactamente 3 casos borde: "Estado vacío (sin resultados)", "Volumen alto de datos" y "Alcance de visibilidad (permisos)"
+
+Escenario: No se puede avanzar a casos borde sin elegir el tipo
+  Dado que la historia "Consultar clientes activos" no tiene tipo de historia elegido
+  Cuando Carlos intenta avanzar al paso de casos borde
+  Entonces sigue en el paso de tipo de historia
+  Y no ve ningún caso borde
 
 Escenario: Responder un caso borde con su comportamiento esperado
   Dado que la historia "Consultar clientes activos" es de tipo "Listado/Reporte"

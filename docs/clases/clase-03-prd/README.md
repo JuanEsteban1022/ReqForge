@@ -66,8 +66,12 @@ Discute con el agente: si hay más de 5 Must, pídele que te ayude a recortar.
 
 ✅ La sección "Fuera del MVP" tiene al menos 3 cosas.
 
-### Paso 3 · Historias de usuario (20 min)
+### Paso 2.1 · Spec-review (20 min)
+```text
+Leer la Skill @referencia/harness/skills/cierre-de-clase/SKILL_Evaluate.md  y con esto Evaluar si una spec está lista para implementar (nota A–D)
+```
 
+### Paso 3 · Historias de usuario (20 min)
 ```text
 Por cada Must del MVP crea un archivo docs/historias/HU-00N-<slug>.md con:
 - Título y la historia en formato "Como … quiero … para …"
