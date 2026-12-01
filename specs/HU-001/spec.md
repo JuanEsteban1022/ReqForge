@@ -104,13 +104,13 @@ Escenario: Editar un campo de una historia exportada
 
 ## 4. Contrato
 
-Describe qué entra y qué sale de cada operación, sin fijar la tecnología (eso lo deciden `docs/arquitectura.md` y los ADR).
+Describe qué entra y qué sale de cada operación. Según `docs/adr/0002-persistencia.md`, todas ocurren **en el navegador**: la app web llama al dominio, que valida y aplica las reglas, y guarda o lee a través de la interfaz **`HistoriaRepository`**, implementada con IndexedDB. No hay API de servidor para estas operaciones.
 
 ### Datos de una historia (lo que HU-001 lee y escribe)
 
 | Dato | Tipo | Regla |
 |---|---|---|
-| `id` | Identificador asignado por el sistema | Necesario para retomar (R12). No sale del PRD: es técnico. |
+| `id` | Identificador asignado al crear la historia, único en el navegador | Necesario para retomar (R12). No sale del PRD: es técnico. |
 | `titulo` | Texto, máx. 100 caracteres, puede estar vacío | R2, R7 |
 | `tipo` | Uno de los 4 valores de R3, o sin elegir | R3 |
 | `como` | Texto, puede estar vacío | R4, R7 |
@@ -120,6 +120,8 @@ Describe qué entra y qué sale de cada operación, sin fijar la tecnología (es
 | `fechaCreacion` | Momento en UTC, ISO 8601, o vacía | R9, R10, R10b, R11 |
 
 ### Operaciones
+
+Son operaciones del dominio. Cada una usa `HistoriaRepository` para leer o guardar la historia completa.
 
 | Operación | Entradas | Salida si va bien |
 |---|---|---|
@@ -136,7 +138,7 @@ Mensajes **aprobados** (P1). Los tests comparan el texto exacto.
 | E1 · Título demasiado largo | La operación **Guardar borrador** recibe un `titulo` de más de 100 caracteres. No guarda nada de esa petición (R2). | "El título no puede tener más de 100 caracteres." |
 | E2 · Tipo no válido | Llega un `tipo` que no es uno de los 4 de R3 | "El tipo de historia debe ser Formulario, Listado/Reporte, Acción/Proceso o Integración/API." |
 | E3 · Historia no encontrada | Se pide guardar o abrir un `id` que no existe | "No encontramos esa historia." |
-| E4 · Fallo al guardar | El almacenamiento no responde o rechaza el guardado. Se muestra como aviso que no bloquea (R6b). | "No se pudo guardar el borrador. Revisa tu conexión e inténtalo de nuevo." |
+| E4 · Fallo al guardar | `HistoriaRepository` no puede guardar: IndexedDB no está disponible (p. ej. en algunos modos privados) o rechaza la escritura por falta de cuota. Se muestra como aviso que no bloquea (R6b). | "No se pudo guardar el borrador en este navegador. Revisa el espacio disponible o si estás en modo privado." |
 
 > Campos vacíos o con solo espacios **no** son errores: se guardan y simplemente cuentan como no llenos (R7).
 
@@ -147,7 +149,8 @@ Mensajes **aprobados** (P1). Los tests comparan el texto exacto.
 - Exportar (HU-005) y la fecha de primera exportación.
 - El listado de historias (HU-006). En esta spec, "retomar" es la operación **Abrir historia** por `id`; el listado que la llama es de HU-006.
 - Eliminar historias, plantillas personalizables, sugerencias con IA, cuentas de usuario (PRD §5 y §6).
-- Dónde y cómo se guardan los datos (ADR de persistencia).
+- La implementación técnica de IndexedDB (nombres de base y de almacén, versiones). La decisión está en `docs/adr/0002-persistencia.md`.
+- Sincronizar entre equipos o navegadores, y cuentas de usuario (V2).
 
 ## 6. Preguntas abiertas
 
@@ -159,6 +162,8 @@ Mensajes **aprobados** (P1). Los tests comparan el texto exacto.
 | ~~P4~~ | ~~¿Los campos se guardan tal como se escribieron?~~ **Resuelta:** se quitan los espacios de los extremos; solo espacios se guarda vacío (ver R7b). | — |
 | ~~P5~~ | ~~La fecha de creación, ¿es solo fecha o fecha y hora? ¿En qué zona horaria?~~ **Resuelta:** momento exacto en UTC (ISO 8601); el día se muestra y compara en la zona horaria del navegador (ver R10b). | — |
 | ~~P6~~ | ~~¿Qué ve Carlos si falla el autoguardado (E4)?~~ **Resuelta:** aviso que no bloquea, sin pérdida de texto y sin reintentos en segundo plano (ver R6b). | — |
+
+| ~~P8~~ | ~~¿Se cambia el texto de E4, que hablaba de la conexión?~~ **Resuelta:** nuevo texto aprobado, centrado en el navegador (ver §4 Errores). | — |
 
 **No quedan preguntas abiertas.**
 | ~~P7~~ | ~~¿Cuáles son los pasos exactos del formulario?~~ **Resuelta:** 4 pasos, retroceso libre y avance libre salvo el tipo para el paso 4 (ver R14 a R16). | — |

@@ -1,7 +1,7 @@
 # Arquitectura · ReqForge (C4)
 
-> Fuentes: `docs/prd.md`, `docs/dominio.md` y `specs/HU-001/spec.md`. Solo incluye lo que está en el MVP.
-> El tipo de almacenamiento está **pendiente** y se decide en `docs/adr/0002-…` (laboratorio de la clase 4).
+> Fuentes: `docs/prd.md`, `docs/dominio.md`, `specs/HU-001/spec.md` y los ADR de `docs/adr/`. Solo incluye lo que está en el MVP.
+> Persistencia: IndexedDB en el navegador de Carlos, detrás de `HistoriaRepository` (`docs/adr/0002-persistencia.md`).
 
 ## Nivel 1 · Contexto
 
@@ -20,13 +20,14 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-  carlos([Carlos]) -->|usa en el navegador| web[App web<br/>Next.js<br/>formulario, listado,<br/>copiar y descargar]
-  web -->|guardar borrador, abrir,<br/>listar historias| api[API<br/>route handlers]
-  api --> dominio[Dominio<br/>src/dominio<br/>agregado Historia]
-  api -->|lee y escribe historias| datos[(Almacenamiento<br/>pendiente ADR 0002)]
-  web -.->|portapapeles o archivo .md| carlos
+  carlos([Carlos]) -->|usa| web
+  subgraph navegador [Navegador de Carlos]
+    web[App web<br/>Next.js, src/app<br/>formulario, listado,<br/>copiar y descargar] --> dominio[Dominio<br/>src/dominio<br/>agregado Historia]
+    web -->|HistoriaRepository| datos[(IndexedDB<br/>historias)]
+  end
+  servidor[Servidor Next.js<br/>Vercel o Docker] -.->|entrega la app| web
 ```
 
-- La **app web** (Next.js, `src/app`) muestra el formulario de 4 pasos, la lista de faltantes y el listado. Copiar al portapapeles y descargar el `.md` ocurren en el navegador, sin pasar por el servidor.
-- La **API** (route handlers) recibe las operaciones de la spec (crear, guardar borrador, abrir, listar) y delega las reglas al **dominio** (`src/dominio`), que no depende de Next.js y calcula estado, faltantes, Markdown y nombre de archivo.
-- El **almacenamiento** guarda las historias con sus fechas de creación y de primera exportación. Su tipo se decide en el ADR 0002. No hay servicios externos en el MVP: ni IA ni integración con Jira o Trello.
+- La **app web** (Next.js, `src/app`) se ejecuta en el navegador de Carlos: muestra el formulario de 4 pasos, la lista de faltantes y el listado, y copia o descarga el `.md` sin pasar por el servidor.
+- El **dominio** (`src/dominio`) no depende de Next.js: calcula estado, faltantes, Markdown y nombre de archivo, y define la interfaz `HistoriaRepository`. Su implementación con **IndexedDB** guarda las historias en el mismo navegador (ADR 0002).
+- El **servidor Next.js** solo entrega la app (en Vercel o en Docker); no guarda historias y no hay API de datos en el MVP. No hay servicios externos: ni IA ni integración con Jira o Trello.

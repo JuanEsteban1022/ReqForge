@@ -80,6 +80,8 @@ Contiene la narrativa, los criterios de aceptación y las respuestas a casos bor
 
 > Hay **un solo agregado**. El Listado (HU-006) no es un agregado: es una **consulta** de solo lectura sobre las Historias.
 
+**Persistencia del agregado:** la Historia se guarda y se lee completa a través de la interfaz **`HistoriaRepository`**, definida en `src/dominio`. En el MVP su implementación usa IndexedDB en el navegador de Carlos (`docs/adr/0002-persistencia.md`).
+
 ## 4. Eventos de dominio
 
 Todos los nombres son 🆕 (los eventos no aparecen en el PRD), pero se forman con términos del glosario.
