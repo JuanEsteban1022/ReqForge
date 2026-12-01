@@ -42,9 +42,11 @@ Consecuencias:
 | Principal | % de historias creadas en la plataforma que superan todas las validaciones obligatorias (criterios de aceptación y casos borde) y se exportan al gestor de tareas del equipo ("Definición Completa", Definition of Ready al 100%) | Más del 75% | Primeras 3 semanas de uso de Carlos o sus primeras 10 historias creadas, lo que ocurra primero |
 | Secundaria | Tickets devueltos por falta de claridad | Se medirá; sin meta aún (requiere establecer una línea base con Carlos antes de fijar un porcentaje) | — |
 
+**Cómo se mide la principal:** cada historia guarda la marca `exportada` con la fecha de su primera exportación (HU-005). El % se calcula como historias exportadas / historias creadas, aunque el panel de la métrica sea Should.
+
 ## 5. Alcance del MVP
 
-**Flujo principal de punta a punta:** Carlos crea una historia → el formulario lo guía por cada parte → agrega criterios de aceptación y casos borde → la plataforma valida que esté completa → la exporta en Markdown para pegarla en su gestor de tareas.
+**Flujo principal de punta a punta:** Carlos crea una historia → el formulario lo guía por cada parte → agrega criterios de aceptación y casos borde → la plataforma valida que esté completa → la exporta en Markdown (copiándola o descargando un `.md`) para llevarla a su gestor de tareas.
 
 **El MVP son solo los Must:**
 
@@ -52,7 +54,7 @@ Consecuencias:
 2. Agregar criterios de aceptación (Dado / Cuando / Entonces) como campo obligatorio.
 3. Agregar casos borde como campo obligatorio.
 4. Validar la "Definición Completa" y bloquear la exportación si falta algo.
-5. Exportar la historia completa en Markdown, lista para copiar y pegar en Jira, Trello u otro gestor.
+5. Exportar la historia completa en Markdown, copiándola al portapapeles o descargando un archivo `.md`, para llevarla a Jira, Trello u otro gestor.
 
 ### Clasificación MoSCoW
 
@@ -62,7 +64,7 @@ Consecuencias:
 | 2 | Agregar criterios de aceptación (Dado / Cuando / Entonces) como campo obligatorio | Must | Es parte de la validación de la métrica principal |
 | 3 | Agregar casos borde como campo obligatorio | Must | Es parte de la validación de la métrica principal |
 | 4 | Validar la "Definición Completa" y bloquear la exportación si falta algo | Must | Es la "aduana de calidad"; sin esto no se mide la métrica |
-| 5 | Exportar la historia completa en Markdown, lista para pegar en Jira o Trello | Must | Cierra el flujo |
+| 5 | Exportar la historia completa en Markdown (copiar o descargar `.md`) para llevarla a Jira o Trello | Must | Cierra el flujo |
 | 6 | Listar las historias con su estado (borrador / completa / exportada) | Should | Permite retomar borradores y contar exportadas sobre creadas |
 | 7 | Panel con la métrica principal (% de historias con Definición Completa exportadas) | Should | Sirve para medir la meta del 75%; mientras no exista, se puede calcular a mano |
 | 8 | Plantillas reutilizables por tipo de requerimiento (p. ej. reporte, cálculo, integración) | Should | Está en la propuesta, pero el MVP funciona con una sola plantilla fija |
@@ -96,4 +98,4 @@ Consecuencias:
 2. **Ausencia de línea base:** hoy no se miden formalmente los tickets devueltos en el equipo, por lo que será difícil demostrar cuantitativamente que bajan sin un seguimiento previo.
 3. **Sesgo de un solo usuario:** validar inicialmente con Carlos (equipo de 2 desarrolladores) puede no representar las necesidades de coordinación de equipos de hasta 15 desarrolladores.
 4. **Fricción operativa:** si el formulario se siente lento o burocrático en el día a día, Carlos podría abandonar la herramienta y volver a copiar y pegar texto suelto directo en Jira.
-5. **Carga inicial en frío (Empty State):** si Carlos entra por primera vez y debe configurar manualmente todos los roles y reglas del proyecto antes de poder crear su primera historia, podría abandonar la plataforma en los primeros 5 minutos.
+5. **Carga inicial en frío (Empty State):** si Carlos entra por primera vez y debe configurar manualmente todos los roles y reglas del proyecto antes de poder crear su primera historia, podría abandonar la plataforma en los primeros 5 minutos. **Mitigación en el MVP:** el campo `Como` es texto libre (HU-001), así que no hay que configurar roles antes de crear la primera historia.

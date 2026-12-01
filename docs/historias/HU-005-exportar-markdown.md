@@ -39,7 +39,12 @@
 - Se exportan solo los casos borde del tipo seleccionado que tienen descripción. Los marcados "No aplica" se omiten.
 - Si los 3 casos borde están marcados "No aplica", se omite también el encabezado "## Casos borde".
 - Las respuestas ocultas de otros tipos de historia (HU-003) no se exportan.
-- El archivo descargado se nombra con el título de la historia, en minúsculas y con guiones en lugar de espacios (p. ej. `registrar-cliente-nuevo.md`).
+- El archivo descargado se nombra con el título de la historia, sanitizado:
+  - en minúsculas, con guiones en lugar de espacios;
+  - las letras con tilde y la `ñ` pasan a su letra sin tilde (`á` → `a`, `ñ` → `n`);
+  - se eliminan los demás signos: solo quedan `a-z`, `0-9` y `-`.
+  - Ejemplos: "Registrar cliente nuevo" → `registrar-cliente-nuevo.md`; "Acción rápida: año fiscal" → `accion-rapida-ano-fiscal.md`.
+- **Marca de exportada (para la métrica principal):** la primera vez que una historia se exporta, ya sea con "Copiar" o con "Descargar", queda marcada como `exportada` con la fecha de esa primera exportación. Las exportaciones siguientes no cambian esa fecha. Con esta marca se calcula el % de historias creadas que se exportan con Definición Completa (`docs/prd.md` §4).
 
 ## Pendiente de definir
 
@@ -68,6 +73,29 @@ Escenario: Descargar la historia como archivo .md
   Cuando Carlos pulsa "Descargar"
   Entonces se descarga el archivo "registrar-cliente-nuevo.md"
   Y su contenido es igual al Markdown que se obtiene con "Copiar"
+
+Escenario: El nombre del archivo quita tildes y signos
+  Dado que la historia "Acción rápida: año fiscal" está en estado "Completa (DoR = 100%)"
+  Cuando Carlos pulsa "Descargar"
+  Entonces se descarga el archivo "accion-rapida-ano-fiscal.md"
+
+Escenario: La primera exportación marca la historia como exportada
+  Dado que la historia "Registrar cliente nuevo" está en estado "Completa (DoR = 100%)"
+  Y nunca se ha exportado
+  Cuando Carlos pulsa "Copiar" el 3 de diciembre de 2026
+  Entonces la historia queda marcada como "exportada" con fecha 3 de diciembre de 2026
+
+Escenario: Exportar de nuevo no cambia la fecha de la primera exportación
+  Dado que la historia "Registrar cliente nuevo" está marcada como "exportada" con fecha 3 de diciembre de 2026
+  Cuando Carlos pulsa "Descargar" el 5 de diciembre de 2026
+  Entonces la historia sigue marcada como "exportada" con fecha 3 de diciembre de 2026
+
+Escenario: Una historia incompleta no queda marcada como exportada
+  Dado que la historia "Consultar clientes activos" no tiene respondido "Alcance de visibilidad (permisos)"
+  Y nunca se ha exportado
+  Cuando Carlos intenta pulsar "Copiar"
+  Entonces la exportación se bloquea
+  Y la historia no queda marcada como "exportada"
 
 Escenario: Si todos los casos borde son "No aplica" se omite la sección
   Dado que la historia "Registrar cliente nuevo" está en estado "Completa (DoR = 100%)"

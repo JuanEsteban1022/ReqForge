@@ -18,17 +18,16 @@
   |---|---|
   | `Título` | Texto corto |
   | `Tipo de historia` | Selector fijo: *Formulario*, *Listado/Reporte*, *Acción/Proceso*, *Integración/API* |
-  | `Como` | Selector de rol del proyecto o texto |
+  | `Como` | Texto libre (en el MVP no hay catálogo ni configuración de roles) |
   | `Quiero` | Texto |
   | `Para` | Texto |
 
-- **Persistencia:** la historia se guarda automáticamente como borrador al avanzar entre pasos (o al perder el foco en un campo). Queda en estado `Incompleta / Borrador` y se puede retomar y ser evaluada por HU-002, HU-003 y HU-004.
+- **Persistencia:** la historia se guarda automáticamente como borrador en dos momentos: al avanzar de paso y al perder el foco en un campo. Queda en estado `Incompleta / Borrador` y se puede retomar y ser evaluada por HU-002, HU-003 y HU-004.
 - Un campo con texto vacío o solo espacios cuenta como no lleno (regla usada por HU-004).
 
 ## Pendiente de definir
 
-- De dónde salen los roles del selector `Como` y cuándo se usa texto libre.
-- Si el autoguardado ocurre en ambos momentos (al avanzar de paso y al perder el foco) o basta con uno.
+- Nada por ahora. (Dónde y cómo se persiste el borrador es una decisión de arquitectura de la clase 4.)
 
 ## Criterios de aceptación
 
@@ -40,6 +39,18 @@ Escenario: Crear una historia y guardarla como borrador al avanzar de paso
   Y avanza al siguiente paso
   Entonces la historia "Registrar cliente nuevo" queda guardada en estado "Incompleta / Borrador"
   Y conserva el título "Registrar cliente nuevo" y el tipo "Formulario"
+
+Escenario: Guardar como borrador al perder el foco en un campo
+  Dado que Carlos está editando la historia "Registrar cliente nuevo" en el paso de narrativa
+  Cuando escribe "asesor comercial" en el campo Como
+  Y sale de ese campo sin avanzar de paso
+  Entonces la historia queda guardada con Como "asesor comercial" en estado "Incompleta / Borrador"
+
+Escenario: El campo Como acepta texto libre
+  Dado que Carlos está en el paso de narrativa de la historia "Registrar cliente nuevo"
+  Cuando escribe "analista de cartera" en el campo Como
+  Entonces el campo Como queda con "analista de cartera"
+  Y no se le pide elegir el rol de una lista ni configurar roles antes
 
 Escenario: Retomar un borrador guardado
   Dado que existe la historia "Registrar cliente nuevo" en estado "Incompleta / Borrador"
