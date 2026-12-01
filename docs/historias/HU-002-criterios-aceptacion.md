@@ -5,6 +5,8 @@
 **Prioridad:** Must (orden 2 de 5)
 **Depende de:** HU-001
 
+> **Sobre los ejemplos:** los escenarios usan historias de ejemplo ("Registrar cliente nuevo", "Consultar clientes activos") que Carlos escribiría en ReqForge para entregárselas a sus desarrolladores. Son datos de prueba: no son funcionalidades de ReqForge.
+
 ## Notas: reglas de negocio conocidas
 
 - Cada criterio tiene 3 bloques: `Dado que`, `Cuando` y `Entonces`.
@@ -20,23 +22,23 @@
 
 ```gherkin
 Escenario: Agregar un criterio completo
-  Dado que Carlos edita la historia "Registrar factura de proveedor"
-  Cuando agrega un criterio con Dado que "el proveedor existe", Cuando "registro una factura" y Entonces "la factura queda pendiente de pago"
+  Dado que Carlos edita la historia "Registrar cliente nuevo"
+  Cuando agrega un criterio con Dado que "el cliente no está registrado", Cuando "guardo sus datos" y Entonces "el cliente queda en estado activo"
   Entonces la historia tiene 1 criterio de aceptación completo
 
 Escenario: Criterio con un bloque vacío queda incompleto
-  Dado que Carlos edita la historia "Registrar factura de proveedor"
-  Cuando agrega un criterio con Dado que "el proveedor existe", Cuando "registro una factura" y Entonces vacío
+  Dado que Carlos edita la historia "Registrar cliente nuevo"
+  Cuando agrega un criterio con Dado que "el cliente no está registrado", Cuando "guardo sus datos" y Entonces vacío
   Entonces el criterio se guarda como incompleto
   Y la historia tiene 0 criterios de aceptación completos
 
 Escenario: Un bloque con solo espacios no cuenta como lleno
-  Dado que Carlos edita la historia "Registrar factura de proveedor"
-  Cuando agrega un criterio con Dado que "   " (solo espacios), Cuando "registro una factura" y Entonces "la factura queda pendiente de pago"
+  Dado que Carlos edita la historia "Registrar cliente nuevo"
+  Cuando agrega un criterio con Dado que "   " (solo espacios), Cuando "guardo sus datos" y Entonces "el cliente queda en estado activo"
   Entonces el criterio se guarda como incompleto
 
 Escenario: Agregar varios criterios
-  Dado que la historia "Registrar factura de proveedor" tiene 1 criterio completo
-  Cuando Carlos agrega un segundo criterio con Dado que "el proveedor no existe", Cuando "registro una factura" y Entonces "se pide crear el proveedor primero"
+  Dado que la historia "Registrar cliente nuevo" tiene 1 criterio completo
+  Cuando Carlos agrega un segundo criterio con Dado que "el correo ya está registrado", Cuando "guardo sus datos" y Entonces "se muestra el mensaje 'Ese correo ya existe'"
   Entonces la historia tiene 2 criterios de aceptación completos
 ```

@@ -5,6 +5,8 @@
 **Prioridad:** Must (orden 1 de 5)
 **Depende de:** ninguna
 
+> **Sobre los ejemplos:** los escenarios usan historias de ejemplo ("Registrar cliente nuevo", "Consultar clientes activos") que Carlos escribiría en ReqForge para entregárselas a sus desarrolladores. Son datos de prueba: no son funcionalidades de ReqForge.
+
 ## Notas: reglas de negocio conocidas
 
 - En el MVP hay una sola plantilla fija (las plantillas personalizables son Should).
@@ -33,17 +35,17 @@
 ```gherkin
 Escenario: Crear una historia y guardarla como borrador al avanzar de paso
   Dado que Carlos inicia una historia nueva
-  Cuando escribe el título "Registrar factura de proveedor"
+  Cuando escribe el título "Registrar cliente nuevo"
   Y selecciona el tipo de historia "Formulario"
   Y avanza al siguiente paso
-  Entonces la historia "Registrar factura de proveedor" queda guardada en estado "Incompleta / Borrador"
-  Y conserva el título "Registrar factura de proveedor" y el tipo "Formulario"
+  Entonces la historia "Registrar cliente nuevo" queda guardada en estado "Incompleta / Borrador"
+  Y conserva el título "Registrar cliente nuevo" y el tipo "Formulario"
 
 Escenario: Retomar un borrador guardado
-  Dado que existe la historia "Registrar factura de proveedor" en estado "Incompleta / Borrador"
-  Y tiene Como "contador", Quiero "registrar una factura de proveedor" y Para vacío
+  Dado que existe la historia "Registrar cliente nuevo" en estado "Incompleta / Borrador"
+  Y tiene Como "asesor comercial", Quiero "registrar un cliente nuevo" y Para vacío
   Cuando Carlos abre esa historia
-  Entonces ve los campos Como "contador" y Quiero "registrar una factura de proveedor" ya llenos
+  Entonces ve los campos Como "asesor comercial" y Quiero "registrar un cliente nuevo" ya llenos
   Y el campo Para vacío, listo para completarse
 
 Escenario: El tipo de historia solo acepta las opciones fijas
@@ -53,7 +55,7 @@ Escenario: El tipo de historia solo acepta las opciones fijas
   Y no puede escribir un tipo distinto
 
 Escenario: Un campo con solo espacios no cuenta como lleno
-  Dado que Carlos está editando la historia "Registrar factura de proveedor"
+  Dado que Carlos está editando la historia "Registrar cliente nuevo"
   Cuando escribe "   " (solo espacios) en el campo Para
   Y avanza al siguiente paso
   Entonces la historia se guarda en estado "Incompleta / Borrador"
