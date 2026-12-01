@@ -13,6 +13,11 @@
 - Construye solo lo de la clase actual (guía en `docs/clases/`). Si algo es de otra clase, anótalo y no lo hagas.
 - No inventes requisitos: si algo no está en el PRD o la spec, pregúntame.
 
+## Código
+- Lee `AGENTS.md` antes de escribir código de Next.js: la versión instalada puede diferir de lo que conoces.
+- El dominio va en `src/dominio` y no depende de Next.js.
+- La UI va en `src/app`.
+
 ## Git
 - Trabaja en la rama de la clase (`clase-NN-slug`). Nunca hagas commit en `main`.
 - Commits pequeños, en español, con prefijo: `feat:`, `fix:`, `docs:`, `test:`, `chore:`.
