@@ -84,4 +84,16 @@ Consecuencias:
 
 ## 7. Supuestos y riesgos
 
-*Pendiente.*
+### Supuestos (validar con el MVP)
+
+1. **Preferencia por estructura guiada:** Carlos prefiere un formulario rígido y guiado antes que escribir en texto libre.
+2. **Exportación manual suficiente:** copiar y pegar Markdown basta para llevar la historia a Jira o Trello, sin necesidad de integración vía API en el MVP.
+3. **Cobertura del catálogo:** los 4 tipos de historia (*Formulario*, *Listado/Reporte*, *Acción/Proceso*, *Integración/API*) y sus 3 casos borde obligatorios cubren la mayoría de los requerimientos de Carlos.
+
+### Riesgos (del producto y la métrica)
+
+1. **"No aplica" como atajo:** Carlos podría marcar casos borde como "No aplica" para llegar rápido al 100% de Definition of Ready. La métrica principal subiría sin que mejore la calidad real del ticket.
+2. **Ausencia de línea base:** hoy no se miden formalmente los tickets devueltos en el equipo, por lo que será difícil demostrar cuantitativamente que bajan sin un seguimiento previo.
+3. **Sesgo de un solo usuario:** validar inicialmente con Carlos (equipo de 2 desarrolladores) puede no representar las necesidades de coordinación de equipos de hasta 15 desarrolladores.
+4. **Fricción operativa:** si el formulario se siente lento o burocrático en el día a día, Carlos podría abandonar la herramienta y volver a copiar y pegar texto suelto directo en Jira.
+5. **Carga inicial en frío (Empty State):** si Carlos entra por primera vez y debe configurar manualmente todos los roles y reglas del proyecto antes de poder crear su primera historia, podría abandonar la plataforma en los primeros 5 minutos.
