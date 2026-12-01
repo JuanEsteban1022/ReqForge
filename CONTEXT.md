@@ -7,11 +7,11 @@ Memoria del proyecto entre clases. El agente lee la sección **Estado actual** a
 | Campo | Valor |
 |---|---|
 | Producto | ReqForge |
-| Clase en curso | 4 · Especificación y arquitectura |
-| Última clase completada | 3 · Tu PRD con IA |
+| Clase en curso | 5 · Taller agéntico |
+| Última clase completada | 4 · Especificación y arquitectura |
 | Fecha | 2026-12-01 |
-| Siguiente paso | Fusionar el PR de `clase-03-prd` e iniciar la clase 4 |
-| Progreso | 3 / 7 |
+| Siguiente paso | Fusionar el PR de `clase-04-spec-arquitectura` e iniciar la clase 5 (HU-001 con TDD) |
+| Progreso | 4 / 7 |
 
 ---
 
@@ -36,6 +36,26 @@ Entradas nuevas **arriba**. No se reescriben las anteriores.
 - Aprendí: …
 - Pendiente: …
 ```
+
+### Clase 4 · Especificación y arquitectura · 2026-12-01
+- Entregable:
+  - `specs/HU-001/spec.md`: reglas R1 a R16, contrato con `HistoriaRepository` y errores E1 a E4 con mensaje exacto; sin preguntas abiertas.
+  - `docs/dominio.md`, `docs/arquitectura.md` (C4 niveles 1 y 2), `docs/adr/0001-stack.md`, `docs/adr/0002-persistencia.md`.
+  - Esqueleto Next.js 16.4.6 (`npm run build` OK).
+  - `docs/spec-review.md`: Ola 1 (HU-001) en B; Olas 2 y 3 en C.
+- Decisiones:
+  - Stack: Next.js + TypeScript, Vitest y Playwright.
+  - Persistencia en IndexedDB del navegador detrás de `HistoriaRepository`; sin API de datos ni cuentas. Protege las historias, que son propiedad intelectual de la empresa de Carlos.
+  - Un solo agregado, `Historia`; el estado y los faltantes se calculan, no se guardan.
+  - HU-001: título con defensa en dos capas y conteo en NFC, recorte de espacios, fecha de creación en UTC, aviso de E4 que no bloquea, formulario de 4 pasos.
+  - Supuestos S5 a S7 para probar HU-001. La operación "Crear historia" pasa a "Iniciar historia", para no confundirla con "creada".
+  - Se conserva el `.gitignore` del esqueleto, porque el repo no tenía uno, y se ignora `.archify/`.
+- Aprendí: _(completar)_
+- Pendiente:
+  - Specs de HU-002 a HU-006 (plan aprobado por tandas: primero HU-002 y HU-003).
+  - `design.md` (textos de la interfaz) y navegadores soportados.
+  - Escape del Markdown exportado (HU-005); orden y estado vacío del listado (HU-006).
+  - Clase 5: instalar Vitest y Playwright y escribir la regla TDD en `CLAUDE.md`.
 
 ### Laboratorio 1 · Revisión crítica del PRD · 2026-12-01
 - Entregable: PRD y backlog refinados. 6 historias (HU-001 a HU-006) con criterios Gherkin y orden de construcción en `docs/prd.md` §5.
