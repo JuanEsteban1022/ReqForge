@@ -129,6 +129,16 @@ Son operaciones del dominio. Cada una usa `HistoriaRepository` para leer o guard
 | **Guardar borrador** (R6: al avanzar de paso o al perder el foco) | `id` y uno o más campos de narrativa con su valor nuevo | La historia guardada con los valores nuevos. Si con este guardado los 5 campos quedan llenos por primera vez, `fechaCreacion` toma el momento actual en UTC (R9, R10b). Si ya tenía `fechaCreacion`, no cambia (R10). |
 | **Abrir historia** (R12) | `id` | La historia con todos sus campos tal como se guardaron |
 
+### Contrato de `HistoriaRepository` (supuesto S6, aprobado)
+
+Interfaz definida en `src/dominio`. El dominio solo conoce esta interfaz; la implementación con IndexedDB vive fuera del dominio (ADR 0002).
+
+| Operación | Entradas | Resultado | Si algo falla |
+|---|---|---|---|
+| **guardar** | Una Historia completa | Crea la historia o reemplaza la que tenga el mismo `id` | Informa un fallo de almacenamiento; el dominio lo traduce a **E4** |
+| **obtener** | `id` | La Historia, o "no encontrada" | "No encontrada" → el dominio lo traduce a **E3**; un fallo de almacenamiento → **E4** |
+| **listar** | Ninguna | Todas las historias guardadas (la usará HU-006) | Un fallo de almacenamiento → **E4** |
+
 ### Errores
 
 Mensajes **aprobados** (P1). Los tests comparan el texto exacto.
@@ -141,6 +151,11 @@ Mensajes **aprobados** (P1). Los tests comparan el texto exacto.
 | E4 · Fallo al guardar | `HistoriaRepository` no puede guardar: IndexedDB no está disponible (p. ej. en algunos modos privados) o rechaza la escritura por falta de cuota. Se muestra como aviso que no bloquea (R6b). | "No se pudo guardar el borrador en este navegador. Revisa el espacio disponible o si estás en modo privado." |
 
 > Campos vacíos o con solo espacios **no** son errores: se guardan y simplemente cuentan como no llenos (R7).
+
+### Cómo se prueba (supuestos S5 y S7, aprobados)
+
+- **Pruebas unitarias del dominio (Vitest, S5):** cubren E1 a E4 y las reglas R2b (conteo en NFC), R6b (aviso sin pérdida de texto), R7b (recorte de espacios), R10b (UTC) y R15 (volver de paso). Cada error tiene al menos una prueba que compara su mensaje exacto. Usan una implementación en memoria de `HistoriaRepository`.
+- **Escenarios que dependen de historias posteriores (S7):** "Retomar un borrador guardado" y "Editar un campo de una historia exportada" se verifican con historias precargadas en el repositorio, y "abrir desde el listado" se prueba con **Abrir historia** por `id`. El recorrido desde el listado se vuelve a probar al construir HU-006.
 
 ## 5. Fuera de alcance
 
@@ -162,8 +177,7 @@ Mensajes **aprobados** (P1). Los tests comparan el texto exacto.
 | ~~P4~~ | ~~¿Los campos se guardan tal como se escribieron?~~ **Resuelta:** se quitan los espacios de los extremos; solo espacios se guarda vacío (ver R7b). | — |
 | ~~P5~~ | ~~La fecha de creación, ¿es solo fecha o fecha y hora? ¿En qué zona horaria?~~ **Resuelta:** momento exacto en UTC (ISO 8601); el día se muestra y compara en la zona horaria del navegador (ver R10b). | — |
 | ~~P6~~ | ~~¿Qué ve Carlos si falla el autoguardado (E4)?~~ **Resuelta:** aviso que no bloquea, sin pérdida de texto y sin reintentos en segundo plano (ver R6b). | — |
-
+| ~~P7~~ | ~~¿Cuáles son los pasos exactos del formulario?~~ **Resuelta:** 4 pasos, retroceso libre y avance libre salvo el tipo para el paso 4 (ver R14 a R16). | — |
 | ~~P8~~ | ~~¿Se cambia el texto de E4, que hablaba de la conexión?~~ **Resuelta:** nuevo texto aprobado, centrado en el navegador (ver §4 Errores). | — |
 
 **No quedan preguntas abiertas.**
-| ~~P7~~ | ~~¿Cuáles son los pasos exactos del formulario?~~ **Resuelta:** 4 pasos, retroceso libre y avance libre salvo el tipo para el paso 4 (ver R14 a R16). | — |

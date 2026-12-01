@@ -10,7 +10,7 @@ Memoria del proyecto entre clases. El agente lee la sección **Estado actual** a
 | Clase en curso | 4 · Especificación y arquitectura |
 | Última clase completada | 3 · Tu PRD con IA |
 | Fecha | 2026-12-01 |
-| Siguiente paso | Fusionar el PR de `clase-03-prd` e iniciar la clase 4 |
+| Siguiente paso | Laboratorio de la clase 4 (spec de HU-002) y PR de `clase-04-spec-arquitectura` |
 | Progreso | 3 / 7 |
 
 ---

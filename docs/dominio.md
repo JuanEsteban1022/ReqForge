@@ -35,6 +35,7 @@
 | **Listado** | Vista de todas las historias con su título y estado, desde la que se crea una nueva o se retoma una existente. | — |
 | **Métrica principal** | Historias exportadas / historias creadas. Meta: más del 75%. | — |
 | **Carlos** (jefe de área) | El único usuario del MVP. | — |
+| **`HistoriaRepository`** | Interfaz del dominio para guardar, obtener y listar Historias completas. En el MVP se implementa con IndexedDB en el navegador (ADR 0002). Es un nombre técnico: conserva la palabra en inglés *Repository* por convención de diseño, aplicada sobre el término del dominio *Historia*. | `guardar(historia)`, `obtener(id)`, `listar()` |
 
 ## 2. Entidades y objetos de valor
 

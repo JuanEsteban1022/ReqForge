@@ -1,7 +1,9 @@
 # ADR 0001 · Stack del MVP: Next.js con TypeScript, Vitest y Playwright
 
-- **Estado:** Aceptado
+- **Estado:** Aceptado, modificado por [ADR 0002](0002-persistencia.md)
 - **Fecha:** 2026-12-01
+
+> **Nota (ADR 0002):** en el MVP las historias se guardan en IndexedDB, en el navegador. Los route handlers de Next.js que menciona la Decisión **no se usan** para guardar datos; el servidor solo entrega la app. El resto de este ADR sigue vigente.
 
 ## Contexto
 
