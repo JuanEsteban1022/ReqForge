@@ -24,12 +24,16 @@
 | **Borrador** | Estado de una historia que no cumple la Definición Completa. | — |
 | **Completa** | Estado de una historia que cumple la Definición Completa y nunca se exportó. | — |
 | **Exportada** | Estado de una historia que cumple la Definición Completa y se exportó al menos una vez. | — |
-| **Creada** | Una historia cuenta como creada desde que su narrativa base está completa por primera vez. Es el denominador de la métrica. | — |
+| **Iniciar** (una historia) | Crear una historia nueva y vacía, en estado `Borrador`, al pulsar "Nueva historia". Todavía **no** cuenta como creada. Genera el evento `HistoriaIniciada`. | Carlos inicia una historia nueva |
+| **Creada** | Una historia cuenta como creada desde que su narrativa base está completa por primera vez. Es el denominador de la métrica. No confundir con **iniciar**. | — |
 | **Fecha de creación** | Momento en que la historia quedó creada, en UTC (ISO 8601). No cambia después. | `2026-12-02T15:30:00Z` |
 | **Exportar** | Sacar la historia en Markdown, con **Copiar** (portapapeles) o **Descargar** (archivo `.md`). Solo con Definición Completa. | — |
 | **Fecha de primera exportación** | Momento de la primera exportación. No cambia y se conserva aunque la historia vuelva a `Borrador`. | `2026-12-03T14:00:00Z` |
 | **Markdown exportado** | Texto con la estructura fija de HU-005: título, tipo, narrativa, criterios completos y casos borde con descripción. | `# Registrar cliente nuevo` … |
 | **Nombre de archivo** | Título sanitizado (minúsculas, sin tildes ni signos, con guiones) + `.md`; `historia.md` si queda vacío. | "Acción rápida: año fiscal" → `accion-rapida-ano-fiscal.md` |
+| **Formulario guiado** | Secuencia fija de 4 pasos con la que Carlos redacta una historia. Plantilla única en el MVP, sin IA. | — |
+| **Retomar** | Abrir de nuevo una historia guardada, con todos sus campos como quedaron. Se hace desde el listado. | Retomar "Consultar clientes activos" |
+| **Caracteres visibles** | Forma de contar el largo del título: cada letra, tilde incluida, o emoji cuenta como 1, tras normalizar el texto a NFC. | "año" = 3 caracteres |
 | **Paso** | Cada una de las 4 pantallas del formulario guiado: 1. Título y tipo, 2. Narrativa, 3. Criterios de aceptación, 4. Casos borde. | — |
 | **Autoguardado** | Guardado automático del borrador al avanzar de paso o al perder el foco en un campo. | — |
 | **Listado** | Vista de todas las historias con su título y estado, desde la que se crea una nueva o se retoma una existente. | — |

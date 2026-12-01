@@ -110,7 +110,7 @@ Describe qué entra y qué sale de cada operación. Según `docs/adr/0002-persis
 
 | Dato | Tipo | Regla |
 |---|---|---|
-| `id` | Identificador asignado al crear la historia, único en el navegador | Necesario para retomar (R12). No sale del PRD: es técnico. |
+| `id` | Identificador asignado al iniciar la historia, único en el navegador | Necesario para retomar (R12). No sale del PRD: es técnico. |
 | `titulo` | Texto, máx. 100 caracteres, puede estar vacío | R2, R7 |
 | `tipo` | Uno de los 4 valores de R3, o sin elegir | R3 |
 | `como` | Texto, puede estar vacío | R4, R7 |
@@ -119,13 +119,15 @@ Describe qué entra y qué sale de cada operación. Según `docs/adr/0002-persis
 | `estado` | `Borrador` | En HU-001 siempre es `Borrador`. El recálculo a `Completa` / `Exportada` es de HU-004. |
 | `fechaCreacion` | Momento en UTC, ISO 8601, o vacía | R9, R10, R10b, R11 |
 
+> `como`, `quiero` y `para` forman el objeto de valor **Narrativa** de `docs/dominio.md` §2; aquí se listan por separado porque se guardan campo a campo. "Iniciar" una historia (crearla vacía) **no** es lo mismo que que la historia quede **creada** para la métrica (R9): ver el glosario.
+
 ### Operaciones
 
 Son operaciones del dominio. Cada una usa `HistoriaRepository` para leer o guardar la historia completa.
 
 | Operación | Entradas | Salida si va bien |
 |---|---|---|
-| **Crear historia** | Ninguna | Una historia nueva con `id`, todos los campos vacíos, `estado = Borrador` y sin `fechaCreacion` |
+| **Iniciar historia** | Ninguna | Una historia nueva con `id`, todos los campos vacíos, `estado = Borrador` y sin `fechaCreacion` |
 | **Guardar borrador** (R6: al avanzar de paso o al perder el foco) | `id` y uno o más campos de narrativa con su valor nuevo | La historia guardada con los valores nuevos. Si con este guardado los 5 campos quedan llenos por primera vez, `fechaCreacion` toma el momento actual en UTC (R9, R10b). Si ya tenía `fechaCreacion`, no cambia (R10). |
 | **Abrir historia** (R12) | `id` | La historia con todos sus campos tal como se guardaron |
 
