@@ -44,11 +44,43 @@ Consecuencias:
 
 ## 5. Alcance del MVP
 
-*Pendiente (paso 2 de la clase 3: clasificación MoSCoW).*
+**Flujo principal de punta a punta:** Carlos crea una historia → el formulario lo guía por cada parte → agrega criterios de aceptación y casos borde → la plataforma valida que esté completa → la exporta en Markdown para pegarla en su gestor de tareas.
+
+**El MVP son solo los Must:**
+
+1. Crear una historia con un formulario guiado paso a paso (Como / quiero / para, contexto, reglas de negocio).
+2. Agregar criterios de aceptación (Dado / Cuando / Entonces) como campo obligatorio.
+3. Agregar casos borde como campo obligatorio.
+4. Validar la "Definición Completa" y bloquear la exportación si falta algo.
+5. Exportar la historia completa en Markdown, lista para copiar y pegar en Jira, Trello u otro gestor.
+
+### Clasificación MoSCoW
+
+| # | Funcionalidad | MoSCoW | Por qué |
+|---|---|---|---|
+| 1 | Crear una historia con un formulario guiado paso a paso (Como / quiero / para, contexto, reglas de negocio) | Must | Es el centro de la propuesta |
+| 2 | Agregar criterios de aceptación (Dado / Cuando / Entonces) como campo obligatorio | Must | Es parte de la validación de la métrica principal |
+| 3 | Agregar casos borde como campo obligatorio | Must | Es parte de la validación de la métrica principal |
+| 4 | Validar la "Definición Completa" y bloquear la exportación si falta algo | Must | Es la "aduana de calidad"; sin esto no se mide la métrica |
+| 5 | Exportar la historia completa en Markdown, lista para pegar en Jira o Trello | Must | Cierra el flujo |
+| 6 | Listar las historias con su estado (borrador / completa / exportada) | Should | Permite retomar borradores y contar exportadas sobre creadas |
+| 7 | Panel con la métrica principal (% de historias con Definición Completa exportadas) | Should | Sirve para medir la meta del 75%; mientras no exista, se puede calcular a mano |
+| 8 | Plantillas reutilizables por tipo de requerimiento (p. ej. reporte, cálculo, integración) | Should | Está en la propuesta, pero el MVP funciona con una sola plantilla fija |
+| 9 | Detectar palabras ambiguas ("rápido", "etc.", "fácil") con reglas fijas, sin IA | Could | Refuerza "libre de ambigüedad", pero no es imprescindible |
+| 10 | Bloques lógicos reutilizables (reglas o casos borde frecuentes, p. ej. contables) | Could | Ahorra tiempo cuando ya hay varias historias |
+| 11 | Integración directa con la API de Jira o Trello | Won't | Ver sección 6 |
+| 12 | Colaboración con negocio (comentarios, aprobaciones) | Won't | Ver sección 6 |
+| 13 | Generación o sugerencias de texto con IA | Won't | Ver sección 6 |
+| 14 | Gestión de sprints, tableros o asignación de tareas | Won't | Ver sección 6 |
+| 15 | Cuentas de usuario y varias empresas | Won't | Ver sección 6 |
 
 ## 6. Fuera del MVP
 
-*Pendiente (paso 2 de la clase 3).*
+- **Integración directa con la API de Jira o Trello:** exige autenticación externa y un desarrollo por herramienta; exportar en Markdown y pegar basta para validar.
+- **Colaboración con negocio (comentarios, aprobaciones):** el único perfil de usuario es Carlos.
+- **Generación o sugerencias de texto con IA:** el producto no es una herramienta de IA (ver ficha, sección 6).
+- **Gestión de sprints, tableros o asignación de tareas:** el producto no compite con Jira, Trello, Linear ni ClickUp; solo los alimenta.
+- **Cuentas de usuario y varias empresas:** en el MVP hay un solo usuario.
 
 ## 7. Supuestos y riesgos
 
