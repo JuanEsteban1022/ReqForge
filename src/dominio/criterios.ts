@@ -45,6 +45,13 @@ export async function agregarCriterio(
   return guardarHistoria(repo, { ...historia, criterios: [...(historia.criterios ?? []), nuevo] });
 }
 
+// E5: devuelve los criterios de la historia si incluyen el pedido; si no, lanza E5.
+function criteriosConEste(historia: Historia, criterioId: string): CriterioDeAceptacion[] {
+  const criterios = historia.criterios ?? [];
+  if (!criterios.some((c) => c.id === criterioId)) throw new Error(E5_CRITERIO_NO_ENCONTRADO);
+  return criterios;
+}
+
 export async function editarCriterio(
   repo: HistoriaRepository,
   historiaId: string,
@@ -52,8 +59,7 @@ export async function editarCriterio(
   bloques: Partial<BloquesDeCriterio>,
 ): Promise<Historia> {
   const historia = await abrirHistoria(repo, historiaId);
-  const criterios = historia.criterios ?? [];
-  if (!criterios.some((c) => c.id === criterioId)) throw new Error(E5_CRITERIO_NO_ENCONTRADO);
+  const criterios = criteriosConEste(historia, criterioId);
 
   return guardarHistoria(repo, {
     ...historia,
@@ -67,8 +73,7 @@ export async function eliminarCriterio(
   criterioId: string,
 ): Promise<Historia> {
   const historia = await abrirHistoria(repo, historiaId);
-  const criterios = historia.criterios ?? [];
-  if (!criterios.some((c) => c.id === criterioId)) throw new Error(E5_CRITERIO_NO_ENCONTRADO);
+  const criterios = criteriosConEste(historia, criterioId);
 
   return guardarHistoria(repo, {
     ...historia,
