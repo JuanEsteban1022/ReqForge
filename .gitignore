@@ -42,3 +42,10 @@ next-env.d.ts
 
 # archify (diagramas generados)
 /.archify/
+
+# playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/.playwright-mcp/

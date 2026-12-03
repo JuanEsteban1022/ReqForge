@@ -1,0 +1,80 @@
+.formulario {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.pasos ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pasos button,
+.acciones button {
+  font: inherit;
+  padding: 8px 12px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.pasos button[aria-current="step"] {
+  background: var(--foreground);
+  color: var(--background);
+}
+
+.pasos button:disabled,
+.acciones button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.nota {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.aviso {
+  padding: 12px;
+  border: 1px solid #b45309;
+  border-radius: 6px;
+  background: #fef3c7;
+  color: #78350f;
+}
+
+.paso {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  font: inherit;
+  padding: 8px;
+  border: 1px solid #999;
+  border-radius: 6px;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.acciones {
+  display: flex;
+  justify-content: space-between;
+}

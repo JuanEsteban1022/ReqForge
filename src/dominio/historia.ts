@@ -18,6 +18,15 @@ export interface Historia {
   para: string;
   estado: Estado;
   fechaCreacion: string | null;
+  // HU-002. Opcional: una historia guardada antes de HU-002 no la tiene y cuenta como [] (R10).
+  criterios?: CriterioDeAceptacion[];
+}
+
+export interface CriterioDeAceptacion {
+  id: string;
+  dadoQue: string;
+  cuando: string;
+  entonces: string;
 }
 
 export interface HistoriaRepository {
@@ -58,7 +67,17 @@ export async function iniciarHistoria(repo: HistoriaRepository): Promise<Histori
     para: "",
     estado: "Borrador",
     fechaCreacion: null,
+    criterios: [],
   };
+  await usarRepositorio(() => repo.guardar(historia));
+  return historia;
+}
+
+// Guarda la historia completa; un fallo del almacenamiento se informa como E4.
+export async function guardarHistoria(
+  repo: HistoriaRepository,
+  historia: Historia,
+): Promise<Historia> {
   await usarRepositorio(() => repo.guardar(historia));
   return historia;
 }
