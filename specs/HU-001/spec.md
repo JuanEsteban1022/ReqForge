@@ -103,6 +103,7 @@ Escenario: Editar un campo de una historia exportada
 | R16 | Carlos puede avanzar de paso aunque haya campos vacíos. La única excepción es entrar al paso 4, que exige tener elegido el `Tipo de historia` (HU-003). | P7; escenario "Un borrador sin narrativa completa no cuenta como creado" |
 | R17 | Mientras no existan las pantallas de HU-002 y HU-003, los pasos 3 y 4 muestran solo su título y la navegación, sin contenido. | P9 |
 | R18 | La navegación tiene una barra con los 4 pasos, que permite saltar a cualquiera (R15), y los botones **Anterior** y **Siguiente**. Si no hay tipo elegido, el paso 4 aparece deshabilitado en la barra y en **Siguiente**, con el mensaje de la tabla de textos (R16). | P10 |
+| R19 | Sobre los pasos se muestra el avance del formulario: el texto "Paso N de 4" y una barra que llena N/4. En la barra de pasos, los pasos anteriores al actual se marcan con ✓. Es solo posición en el formulario: **no** indica que la historia esté completa (eso es la Definición Completa de HU-004). | P11 |
 
 ### Textos de la interfaz (aprobados)
 
@@ -114,6 +115,9 @@ Escenario: Editar un campo de una historia exportada
 | Junto al paso 4 cuando no hay tipo elegido | "Elige el tipo de historia para ver los casos borde." |
 | Nombres de los pasos | Los de R14 |
 | Etiquetas de los campos | "Título", "Tipo de historia", "Como", "Quiero" y "Para" (R1) |
+| Avance del formulario (R19) | "Paso N de 4"; nombre accesible de la barra: "Avance del formulario" |
+| Portada, debajo del nombre | "Formulario guiado para redactar historias de usuario completas." |
+| Encabezado de todas las páginas | La marca "ReqForge", que enlaza a la portada |
 
 ## 4. Contrato
 
@@ -196,5 +200,6 @@ Mensajes **aprobados** (P1). Los tests comparan el texto exacto.
 | ~~P8~~ | ~~¿Se cambia el texto de E4, que hablaba de la conexión?~~ **Resuelta:** nuevo texto aprobado, centrado en el navegador (ver §4 Errores). | — |
 | ~~P9~~ | ~~¿Qué muestran los pasos 3 y 4 antes de HU-002 y HU-003?~~ **Resuelta (decisión aprobada en la clase 6, 2026-12-02):** solo su título y la navegación (ver R17). | — |
 | ~~P10~~ | ~~¿Cómo se navega entre pasos y qué textos usa la interfaz?~~ **Resuelta (decisión aprobada en la clase 6, 2026-12-02; incluye los textos de la interfaz):** barra de pasos más Anterior y Siguiente, con los textos aprobados (ver R18 y la tabla de textos). | — |
+| ~~P11~~ | ~~¿Cómo se muestra el avance en el formulario?~~ **Resuelta (decisión aprobada en la clase 6, 2026-12-02):** progreso visual por posición, sin calcular si la historia está completa (ver R19). | — |
 
 **No quedan preguntas abiertas.**

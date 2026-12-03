@@ -1,12 +1,42 @@
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --fondo: #f4f6fb;
+  --superficie: #ffffff;
+  --borde: #e2e8f0;
+  --borde-fuerte: #cbd5e1;
+  --texto: #0f172a;
+  --texto-suave: #64748b;
+  --primario: #4f46e5;
+  --primario-hover: #4338ca;
+  --primario-suave: #eef2ff;
+  --sobre-primario: #ffffff;
+  --exito: #047857;
+  --exito-suave: #ecfdf5;
+  --aviso-fondo: #fffbeb;
+  --aviso-borde: #f59e0b;
+  --aviso-texto: #92400e;
+  --sombra: 0 1px 2px rgb(15 23 42 / 0.05), 0 8px 24px rgb(15 23 42 / 0.06);
+  --radio: 14px;
+  --radio-control: 10px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --fondo: #0b1020;
+    --superficie: #131a2e;
+    --borde: #263049;
+    --borde-fuerte: #34405e;
+    --texto: #e2e8f0;
+    --texto-suave: #94a3b8;
+    --primario: #818cf8;
+    --primario-hover: #a5b4fc;
+    --primario-suave: #1e1b4b;
+    --sobre-primario: #0b1020;
+    --exito: #34d399;
+    --exito-suave: #052e24;
+    --aviso-fondo: #2a1f05;
+    --aviso-borde: #f59e0b;
+    --aviso-texto: #fcd34d;
+    --sombra: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.3);
   }
 }
 
@@ -24,9 +54,10 @@ body {
   min-height: 100%;
   display: flex;
   flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--texto);
+  background: var(--fondo);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -40,6 +71,47 @@ body {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--primario);
+  outline-offset: 2px;
+}
+
+/* Encabezado común (layout.tsx) */
+.encabezado {
+  background: var(--superficie);
+  border-bottom: 1px solid var(--borde);
+}
+
+.encabezado-contenido {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+}
+
+.marca-icono {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: var(--primario);
+  color: var(--sobre-primario);
+  font-size: 0.9rem;
+  font-weight: 800;
 }
 
 @media (prefers-color-scheme: dark) {

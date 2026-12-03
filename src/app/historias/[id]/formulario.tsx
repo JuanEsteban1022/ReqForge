@@ -153,20 +153,43 @@ export function Formulario() {
 
   return (
     <main className={styles.formulario}>
+      <div className={styles.progreso}>
+        <p className={styles.progresoTexto}>
+          Paso {paso} de {PASOS.length}
+        </p>
+        <div
+          className={styles.progresoBarra}
+          role="progressbar"
+          aria-label="Avance del formulario"
+          aria-valuemin={1}
+          aria-valuemax={PASOS.length}
+          aria-valuenow={paso}
+        >
+          <span style={{ width: `${(paso / PASOS.length) * 100}%` }} />
+        </div>
+      </div>
+
       <nav aria-label="Pasos" className={styles.pasos}>
         <ol>
-          {PASOS.map(({ numero, nombre }) => (
-            <li key={numero}>
-              <button
-                type="button"
-                aria-current={numero === paso ? "step" : undefined}
-                disabled={!puedeIr(numero)}
-                onClick={() => irAlPaso(numero)}
-              >
-                {numero}. {nombre}
-              </button>
-            </li>
-          ))}
+          {PASOS.map(({ numero, nombre }) => {
+            const estado = numero === paso ? "actual" : numero < paso ? "anterior" : "siguiente";
+            return (
+              <li key={numero} className={styles[estado]}>
+                <button
+                  type="button"
+                  aria-label={`${numero}. ${nombre}`}
+                  aria-current={numero === paso ? "step" : undefined}
+                  disabled={!puedeIr(numero)}
+                  onClick={() => irAlPaso(numero)}
+                >
+                  <span className={styles.circulo} aria-hidden="true">
+                    {estado === "anterior" ? "✓" : numero}
+                  </span>
+                  <span className={styles.etiqueta}>{nombre}</span>
+                </button>
+              </li>
+            );
+          })}
         </ol>
         {!puedeIr(4) && <p className={styles.nota}>{MENSAJE_SIN_TIPO}</p>}
       </nav>
@@ -227,15 +250,21 @@ export function Formulario() {
       </section>
 
       <div className={styles.acciones}>
-        <button type="button" disabled={!anterior} onClick={() => anterior && irAlPaso(anterior)}>
-          Anterior
+        <button
+          type="button"
+          className={styles.secundario}
+          disabled={!anterior}
+          onClick={() => anterior && irAlPaso(anterior)}
+        >
+          <span aria-hidden="true">← </span>Anterior
         </button>
         <button
           type="button"
+          className={styles.primario}
           disabled={!siguiente || !puedeIr(siguiente)}
           onClick={() => siguiente && irAlPaso(siguiente)}
         >
-          Siguiente
+          Siguiente<span aria-hidden="true"> →</span>
         </button>
       </div>
     </main>
