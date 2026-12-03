@@ -17,9 +17,10 @@ const E5 = "No encontramos ese criterio.";
 class RepositorioEnMemoria implements HistoriaRepository {
   historias = new Map<string, Historia>();
   falla = false;
+  fallaAlGuardar = false;
 
   async guardar(historia: Historia): Promise<void> {
-    if (this.falla) throw new Error("QuotaExceededError");
+    if (this.falla || this.fallaAlGuardar) throw new Error("QuotaExceededError");
     this.historias.set(historia.id, structuredClone(historia));
   }
 
@@ -145,6 +146,17 @@ describe("HU-002 · Agregar criterios de aceptación", () => {
       expect(contarCriteriosCompletos(historia)).toBe(1);
     });
 
+    it("R2 y R7 · Editar un bloque a solo espacios lo deja vacío y el criterio incompleto", async () => {
+      const conUno = await agregarCriterio(repo, ID, clienteNoRegistrado);
+
+      await editarCriterio(repo, ID, conUno.criterios![0].id, { cuando: "   " });
+
+      const historia = await abrirHistoria(repo, ID);
+      expect(historia.criterios![0].cuando).toBe("");
+      expect(criterioCompleto(historia.criterios![0])).toBe(false);
+      expect(contarCriteriosCompletos(historia)).toBe(0);
+    });
+
     it("R5 · Eliminar un criterio del medio conserva el orden de los demás", async () => {
       await agregarCriterio(repo, ID, { dadoQue: "uno", cuando: "a", entonces: "b" });
       const conDos = await agregarCriterio(repo, ID, { dadoQue: "dos", cuando: "a", entonces: "b" });
@@ -202,10 +214,49 @@ describe("HU-002 · Agregar criterios de aceptación", () => {
       await expect(agregarCriterio(repo, "no-existe", clienteNoRegistrado)).rejects.toThrow(E3);
     });
 
-    it("E4 · Si el repositorio falla, agregar un criterio muestra E4", async () => {
+    it("E3 · Editar un criterio de una historia que no existe", async () => {
+      await expect(editarCriterio(repo, "no-existe", "c1", { cuando: "x" })).rejects.toThrow(E3);
+    });
+
+    it("E3 · Eliminar un criterio de una historia que no existe", async () => {
+      await expect(eliminarCriterio(repo, "no-existe", "c1")).rejects.toThrow(E3);
+    });
+
+    it("E4 · Si el almacenamiento no se puede leer, agregar un criterio muestra E4", async () => {
       repo.falla = true;
 
       await expect(agregarCriterio(repo, ID, clienteNoRegistrado)).rejects.toThrow(E4);
+    });
+
+    it("E4 · Si falla al guardar, agregar un criterio muestra E4 y no guarda nada", async () => {
+      repo.fallaAlGuardar = true;
+
+      await expect(agregarCriterio(repo, ID, clienteNoRegistrado)).rejects.toThrow(E4);
+
+      repo.fallaAlGuardar = false;
+      expect((await abrirHistoria(repo, ID)).criterios).toHaveLength(0);
+    });
+
+    it("E4 · Si falla al guardar, editar un criterio muestra E4 y no cambia nada", async () => {
+      const conUno = await agregarCriterio(repo, ID, clienteNoRegistrado);
+      repo.fallaAlGuardar = true;
+
+      await expect(
+        editarCriterio(repo, ID, conUno.criterios![0].id, { cuando: "otra cosa" }),
+      ).rejects.toThrow(E4);
+
+      repo.fallaAlGuardar = false;
+      expect((await abrirHistoria(repo, ID)).criterios![0].cuando).toBe("guardo sus datos");
+    });
+
+    it("E4 · Si falla al guardar, eliminar un criterio muestra E4 y el criterio sigue", async () => {
+      const conUno = await agregarCriterio(repo, ID, clienteNoRegistrado);
+      repo.fallaAlGuardar = true;
+
+      await expect(eliminarCriterio(repo, ID, conUno.criterios![0].id)).rejects.toThrow(E4);
+
+      repo.fallaAlGuardar = false;
+      expect((await abrirHistoria(repo, ID)).criterios).toHaveLength(1);
     });
 
     it("E5 · Editar un criterio que no existe", async () => {
