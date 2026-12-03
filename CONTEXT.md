@@ -7,11 +7,11 @@ Memoria del proyecto entre clases. El agente lee la sección **Estado actual** a
 | Campo | Valor |
 |---|---|
 | Producto | ReqForge |
-| Clase en curso | 6 · Construcción dirigida y calidad |
-| Última clase completada | 5 · Taller agéntico |
-| Fecha | 2026-12-02 |
-| Siguiente paso | Fusionar el PR de cierre de la clase 5, iniciar la clase 6 y elegir las dos historias en paralelo (propuesta: HU-002 + pantalla de HU-001) |
-| Progreso | 5 / 7 |
+| Clase en curso | 7 · Despliegue |
+| Última clase completada | 6 · Construcción dirigida y calidad |
+| Fecha | 2026-12-03 |
+| Siguiente paso | Fusionar el PR de cierre de la clase 6 y decidir el PR #15 (rediseño: aprobar textos y corregir el contraste del ✓); luego iniciar la clase 7 |
+| Progreso | 6 / 7 |
 
 ---
 
@@ -36,6 +36,32 @@ Entradas nuevas **arriba**. No se reescriben las anteriores.
 - Aprendí: …
 - Pendiente: …
 ```
+
+### Clase 6 · Construcción dirigida y calidad · 2026-12-03
+- Entregable:
+  - Dos historias en paralelo, cada una en su worktree y su PR: HU-002 dominio de criterios de aceptación (PR #6, con hallazgos en #13) y la pantalla del formulario guiado de HU-001 (PR #8, con hallazgos en #9 y #10).
+  - `specs/HU-002/spec.md` escrita, con P1 a P4 resueltas (supuesto S8: el paso a `Borrador` se verifica en HU-004).
+  - Revisión de PR con IA: `.github/workflows/revision-ia.yml`, llevado a `main` en el PR #7. El PR #6 se revisó con el subagente `revisor` porque el workflow aún no estaba en `main`.
+  - Playwright: `playwright.config.ts` y `tests/e2e/flujo-principal.spec.ts` (crear, guardar, recargar y retomar; paso 4 bloqueado sin tipo).
+  - 53 tests unitarios y 2 E2E en verde.
+- Horas fuera de clase: 3.
+- Decisiones:
+  - Pareja HU-002 + pantalla de HU-001: no comparten archivos. HU-002 y HU-003 chocaban en `historia.ts`, y HU-006 necesitaba un formulario que aún no existía.
+  - HU-002: el campo `criterios` es opcional y su ausencia cuenta como `[]`, para no tocar los tests de HU-001 ni las historias ya guardadas.
+  - La pantalla lee el `id` con `useParams` dentro de `<Suspense>`, porque `cacheComponents` está activo en Next.js 16.
+  - Pasos 3 y 4 solo con título (R17); barra de pasos más Anterior y Siguiente (R18); textos de la interfaz aprobados en la spec de HU-001.
+  - Los guardados del formulario van en fila y el campo muestra el valor guardado (hallazgos de la revisión del PR #8).
+  - Se quitó `claude-code-review.yml` (PR #14): duplicaba la revisión con un plugin genérico que no lee las specs. Se conserva `claude.yml`, que solo responde a menciones.
+  - Rediseño visual con progreso por posición (R19), sin calcular si la historia está completa: eso es de HU-004.
+- Aprendí: _(completar)_
+- Pendiente:
+  - PR #15 (rediseño) abierto: aprobar sus textos nuevos y oscurecer el verde del ✓ (contraste 3,8:1).
+  - `claude-code-action` solo revisa si el workflow está igual en `main`: hubo que llevarlo con el PR #7.
+  - Los PR #8 y #9 se fusionaron antes de que llegaran todos sus commits; hubo que abrir #9 y #10. Fusionar solo cuando el agente confirme que terminó de subir.
+  - La rama de la clase llegó a `main` antes del cierre (PR #11).
+  - Laboratorio: E2E del escenario de error y limpiar los worktrees (el hook bloquea `git branch -d`; `feat/hu-001-pantalla` quedó vacía).
+  - El prefijo `ci:` no está en la lista de `CLAUDE.md`.
+  - Tests unitarios del repositorio IndexedDB (hoy solo los cubre el E2E).
 
 ### Clase 5 · Taller agéntico · 2026-12-02
 - Entregable:
