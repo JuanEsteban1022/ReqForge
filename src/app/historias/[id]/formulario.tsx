@@ -46,6 +46,9 @@ export function Formulario() {
 
   // R6b: lo escrito y no guardado se acumula hasta el siguiente guardado que funcione.
   const pendientes = useRef<CamposNarrativa>({});
+  // Los guardados van en fila: uno empieza cuando termina el anterior (evita que un
+  // guardado fallido deje el aviso E4 visible después de otro que sí funcionó).
+  const fila = useRef<Promise<void>>(Promise.resolve());
 
   // R12: retomar la historia con sus campos tal como quedaron.
   useEffect(() => {
@@ -89,18 +92,29 @@ export function Formulario() {
   }
 
   // R6: autoguardado al perder el foco y al cambiar de paso.
-  async function guardar() {
+  function guardar(): Promise<void> {
+    fila.current = fila.current.then(guardarPendientes);
+    return fila.current;
+  }
+
+  async function guardarPendientes() {
     const cambios = pendientes.current;
     if (Object.keys(cambios).length === 0) return;
     try {
       const guardada = await guardarBorrador(repositorioIndexedDB, id, cambios);
       // Solo se limpia lo que se guardó; lo escrito mientras tanto sigue pendiente.
       const restantes = { ...pendientes.current };
+      const guardados: Partial<Campos> = {};
       for (const campo of Object.keys(cambios) as (keyof CamposNarrativa)[]) {
-        if (restantes[campo] === cambios[campo]) delete restantes[campo];
+        if (restantes[campo] === cambios[campo]) {
+          delete restantes[campo];
+          // R7b: el campo muestra el valor guardado (sin espacios en los extremos).
+          Object.assign(guardados, { [campo]: guardada[campo] });
+        }
       }
       pendientes.current = restantes;
       setHistoria(guardada);
+      setCampos((actuales) => (actuales ? { ...actuales, ...guardados } : actuales));
       setAviso(null);
     } catch (error) {
       // R6b: aviso que no bloquea; lo escrito sigue en el formulario.
