@@ -117,6 +117,7 @@ Escenario: Editar un campo de una historia exportada
 | Etiquetas de los campos | "Título", "Tipo de historia", "Como", "Quiero" y "Para" (R1) |
 | Avance del formulario (R19) | "Paso N de 4"; nombre accesible de la barra: "Avance del formulario" |
 | Portada, debajo del nombre | "Formulario guiado para redactar historias de usuario completas." |
+| Encabezado de todas las páginas | La marca "ReqForge", que enlaza a la portada |
 
 ## 4. Contrato
 
