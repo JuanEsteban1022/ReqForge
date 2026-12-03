@@ -155,10 +155,21 @@ y vuelve a correr npm test.
 Así se ve un test de Turnos:
 
 ```ts
-it("Dado un turno de 10:00 a 10:30, cuando Luis reserva a las 10:15, entonces se rechaza", () => {
-  const agenda = agendaVacia();
-  reservar(agenda, "Ana", el2dic(10), 30);
-  expect(() => reservar(agenda, "Luis", el2dic(10, 15), 30)).toThrow("Ese horario ya está ocupado");
+it("Dada una historia sin Para, cuando se guarda con solo espacios, entonces sigue como borrador", async () => {
+  const historia = await iniciarHistoria(repo);
+  await guardarBorrador(repo, historia.id, {
+    titulo: "Registrar cliente nuevo",
+    tipo: "Formulario",
+    como: "asesor comercial",
+    quiero: "registrar un cliente nuevo",
+  });
+
+  await guardarBorrador(repo, historia.id, { para: "   " });
+
+  const guardada = await abrirHistoria(repo, historia.id);
+  expect(guardada.estado).toBe("Borrador");
+  expect(guardada.para).toBe("");
+  expect(guardada.fechaCreacion).toBeNull();
 });
 ```
 
