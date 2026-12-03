@@ -4,6 +4,7 @@ import {
   guardarBorrador,
   abrirHistoria,
   limitarTitulo,
+  puedeIrAlPaso,
   type Historia,
   type HistoriaRepository,
 } from "@/dominio/historia";
@@ -17,9 +18,10 @@ const E4 =
 class RepositorioEnMemoria implements HistoriaRepository {
   historias = new Map<string, Historia>();
   falla = false;
+  fallaAlGuardar = false;
 
   async guardar(historia: Historia): Promise<void> {
-    if (this.falla) throw new Error("QuotaExceededError");
+    if (this.falla || this.fallaAlGuardar) throw new Error("QuotaExceededError");
     this.historias.set(historia.id, structuredClone(historia));
   }
 
@@ -125,6 +127,148 @@ describe("HU-001 · Reglas del dominio", () => {
       repo.falla = true;
 
       await expect(abrirHistoria(repo, "cualquiera")).rejects.toThrow(E4);
+    });
+  });
+
+  describe("R6b · Un autoguardado fallido no pierde lo ya guardado", () => {
+    it("Si falla el guardado, la historia guardada queda como estaba", async () => {
+      const nueva = await iniciarHistoria(repo);
+      await guardarBorrador(repo, nueva.id, { titulo: "Registrar cliente nuevo" });
+      repo.fallaAlGuardar = true;
+
+      await expect(
+        guardarBorrador(repo, nueva.id, { como: "asesor comercial" }),
+      ).rejects.toThrow(E4);
+
+      repo.fallaAlGuardar = false;
+      const guardada = await abrirHistoria(repo, nueva.id);
+      expect(guardada.titulo).toBe("Registrar cliente nuevo");
+      expect(guardada.como).toBe("");
+    });
+
+    it("El siguiente guardado tras un fallo guarda todo lo pendiente", async () => {
+      const nueva = await iniciarHistoria(repo);
+      repo.fallaAlGuardar = true;
+      await expect(
+        guardarBorrador(repo, nueva.id, { como: "asesor comercial" }),
+      ).rejects.toThrow(E4);
+
+      repo.fallaAlGuardar = false;
+      await guardarBorrador(repo, nueva.id, {
+        como: "asesor comercial",
+        quiero: "registrar un cliente nuevo",
+      });
+
+      const guardada = await abrirHistoria(repo, nueva.id);
+      expect(guardada.como).toBe("asesor comercial");
+      expect(guardada.quiero).toBe("registrar un cliente nuevo");
+    });
+  });
+
+  describe("R7b · Se quitan los espacios de los extremos y se conservan los del medio", () => {
+    it("Recorta los extremos de cada campo de texto", async () => {
+      const nueva = await iniciarHistoria(repo);
+
+      await guardarBorrador(repo, nueva.id, {
+        titulo: "  Registrar cliente nuevo  ",
+        como: "  asesor comercial ",
+        quiero: " registrar un cliente nuevo  ",
+        para: "  tener sus datos de contacto disponibles ",
+      });
+
+      const guardada = await abrirHistoria(repo, nueva.id);
+      expect(guardada.titulo).toBe("Registrar cliente nuevo");
+      expect(guardada.como).toBe("asesor comercial");
+      expect(guardada.quiero).toBe("registrar un cliente nuevo");
+      expect(guardada.para).toBe("tener sus datos de contacto disponibles");
+    });
+
+    it("Conserva los espacios del medio tal como se escribieron", async () => {
+      const nueva = await iniciarHistoria(repo);
+
+      await guardarBorrador(repo, nueva.id, { quiero: "registrar  un   cliente" });
+
+      expect((await abrirHistoria(repo, nueva.id)).quiero).toBe("registrar  un   cliente");
+    });
+  });
+
+  describe("R10b · La fecha de creación se guarda en UTC (ISO 8601)", () => {
+    it("Un momento con desfase horario se guarda convertido a UTC", async () => {
+      const nueva = await iniciarHistoria(repo);
+      const nocheEnBogota = new Date("2026-12-02T23:30:00-05:00");
+
+      await guardarBorrador(
+        repo,
+        nueva.id,
+        {
+          titulo: "Registrar cliente nuevo",
+          tipo: "Formulario",
+          como: "asesor comercial",
+          quiero: "registrar un cliente nuevo",
+          para: "tener sus datos de contacto disponibles",
+        },
+        nocheEnBogota,
+      );
+
+      const guardada = await abrirHistoria(repo, nueva.id);
+      expect(guardada.fechaCreacion).toBe("2026-12-03T04:30:00.000Z");
+    });
+
+    it("Vaciar un campo después no borra la fecha de creación (R10)", async () => {
+      const nueva = await iniciarHistoria(repo);
+      const ahora = new Date("2026-12-02T15:30:00Z");
+      await guardarBorrador(
+        repo,
+        nueva.id,
+        {
+          titulo: "Registrar cliente nuevo",
+          tipo: "Formulario",
+          como: "asesor comercial",
+          quiero: "registrar un cliente nuevo",
+          para: "tener sus datos de contacto disponibles",
+        },
+        ahora,
+      );
+
+      await guardarBorrador(repo, nueva.id, { para: "" }, new Date("2026-12-05T10:00:00Z"));
+
+      const guardada = await abrirHistoria(repo, nueva.id);
+      expect(guardada.para).toBe("");
+      expect(guardada.fechaCreacion).toBe(ahora.toISOString());
+    });
+  });
+
+  describe("R15 y R16 · Navegación entre los 4 pasos", () => {
+    const vacia: Historia = {
+      id: "h",
+      titulo: "",
+      tipo: null,
+      como: "",
+      quiero: "",
+      para: "",
+      estado: "Borrador",
+      fechaCreacion: null,
+    };
+
+    it("R15 · Siempre se puede volver a los pasos 1, 2 y 3", () => {
+      expect(puedeIrAlPaso(vacia, 1)).toBe(true);
+      expect(puedeIrAlPaso(vacia, 2)).toBe(true);
+      expect(puedeIrAlPaso(vacia, 3)).toBe(true);
+    });
+
+    it("R16 · Se puede avanzar a los pasos 2 y 3 con campos vacíos", () => {
+      const soloTitulo = { ...vacia, titulo: "Consultar clientes activos" };
+
+      expect(puedeIrAlPaso(soloTitulo, 2)).toBe(true);
+      expect(puedeIrAlPaso(soloTitulo, 3)).toBe(true);
+    });
+
+    it("R16 · No se puede entrar al paso 4 sin Tipo de historia", () => {
+      expect(puedeIrAlPaso(vacia, 4)).toBe(false);
+    });
+
+    it("R16 · Se puede entrar al paso 4 con Tipo de historia elegido", () => {
+      expect(puedeIrAlPaso({ ...vacia, tipo: "Listado/Reporte" }, 4)).toBe(true);
     });
   });
 });

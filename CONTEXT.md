@@ -7,11 +7,11 @@ Memoria del proyecto entre clases. El agente lee la sección **Estado actual** a
 | Campo | Valor |
 |---|---|
 | Producto | ReqForge |
-| Clase en curso | 5 · Taller agéntico |
-| Última clase completada | 4 · Especificación y arquitectura |
-| Fecha | 2026-12-01 |
-| Siguiente paso | Fusionar el PR de `clase-04-spec-arquitectura` e iniciar la clase 5 (HU-001 con TDD) |
-| Progreso | 4 / 7 |
+| Clase en curso | 6 · Construcción dirigida y calidad |
+| Última clase completada | 5 · Taller agéntico |
+| Fecha | 2026-12-02 |
+| Siguiente paso | Fusionar el PR de cierre de la clase 5, iniciar la clase 6 y elegir las dos historias en paralelo (propuesta: HU-002 + pantalla de HU-001) |
+| Progreso | 5 / 7 |
 
 ---
 
@@ -36,6 +36,27 @@ Entradas nuevas **arriba**. No se reescriben las anteriores.
 - Aprendí: …
 - Pendiente: …
 ```
+
+### Clase 5 · Taller agéntico · 2026-12-02
+- Entregable:
+  - Harness: subagente `revisor` de solo lectura, skill `/cierre-de-clase`, hooks que protegen git (con su prueba) y servidor MCP `playwright` en `.mcp.json`.
+  - Vitest configurado (`vitest.config.mts`, alias `@` → `src`, `npm test`).
+  - HU-001 con TDD en `src/dominio/historia.ts`: iniciar, guardar borrador y abrir historia, `limitarTitulo`, `puedeIrAlPaso` y la interfaz `HistoriaRepository`.
+  - 31 tests en verde: un test por cada uno de los 10 escenarios Gherkin (`tests/unit/hu-001.test.ts`) y 21 de reglas (`tests/unit/hu-001-reglas.test.ts`): E1 a E4, R2b, R6b, R7b, R10b, R15 y R16.
+  - PR #4 fusionado.
+- Horas fuera de clase: 3.
+- Decisiones:
+  - Rojo → verde → refactor. En el refactor, el `revisor` encontró 3 hallazgos altos (E1, R2b y E4), que se aplicaron con su test primero.
+  - Los tests de reglas van en un archivo aparte, para que el de escenarios tenga exactamente un test por escenario.
+  - E1 cuenta los 100 caracteres visibles después de quitar los espacios de los extremos.
+  - `puedeIrAlPaso` (R15 y R16) vive en el dominio.
+  - La hora actual se pasa como argumento a `guardarBorrador`, para que los tests de fechas sean repetibles.
+- Aprendí: _(completar)_
+- Pendiente:
+  - Error de dominio para un campo que no es texto: la spec no define el mensaje.
+  - El día calendario en la zona horaria local (R10b) se resuelve en la interfaz.
+  - La pantalla del formulario de HU-001 y la implementación de `HistoriaRepository` con IndexedDB.
+  - Specs de HU-002 a HU-006.
 
 ### Clase 4 · Especificación y arquitectura · 2026-12-01
 - Entregable:
