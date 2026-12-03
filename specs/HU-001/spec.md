@@ -101,6 +101,19 @@ Escenario: Editar un campo de una historia exportada
 | R14 | El formulario tiene 4 pasos: **1. Título y tipo de historia**, **2. Narrativa** (Como, Quiero, Para), **3. Criterios de aceptación** (HU-002) y **4. Casos borde** (HU-003). En los escenarios, "paso del título" y "paso de tipo de historia" son el paso 1, y "paso de narrativa" es el paso 2. | P7 |
 | R15 | Carlos puede volver a cualquier paso anterior en cualquier momento. | P7; R8 |
 | R16 | Carlos puede avanzar de paso aunque haya campos vacíos. La única excepción es entrar al paso 4, que exige tener elegido el `Tipo de historia` (HU-003). | P7; escenario "Un borrador sin narrativa completa no cuenta como creado" |
+| R17 | Mientras no existan las pantallas de HU-002 y HU-003, los pasos 3 y 4 muestran solo su título y la navegación, sin contenido. | P9 |
+| R18 | La navegación tiene una barra con los 4 pasos, que permite saltar a cualquiera (R15), y los botones **Anterior** y **Siguiente**. Si no hay tipo elegido, el paso 4 aparece deshabilitado en la barra y en **Siguiente**, con el mensaje de la tabla de textos (R16). | P10 |
+
+### Textos de la interfaz (aprobados)
+
+| Dónde | Texto exacto |
+|---|---|
+| Botón para iniciar una historia | "Nueva historia" |
+| Botones de navegación | "Anterior" y "Siguiente" |
+| Opción vacía del selector de tipo | "Elige un tipo" |
+| Junto al paso 4 cuando no hay tipo elegido | "Elige el tipo de historia para ver los casos borde." |
+| Nombres de los pasos | Los de R14 |
+| Etiquetas de los campos | "Título", "Tipo de historia", "Como", "Quiero" y "Para" (R1) |
 
 ## 4. Contrato
 
@@ -181,5 +194,7 @@ Mensajes **aprobados** (P1). Los tests comparan el texto exacto.
 | ~~P6~~ | ~~¿Qué ve Carlos si falla el autoguardado (E4)?~~ **Resuelta:** aviso que no bloquea, sin pérdida de texto y sin reintentos en segundo plano (ver R6b). | — |
 | ~~P7~~ | ~~¿Cuáles son los pasos exactos del formulario?~~ **Resuelta:** 4 pasos, retroceso libre y avance libre salvo el tipo para el paso 4 (ver R14 a R16). | — |
 | ~~P8~~ | ~~¿Se cambia el texto de E4, que hablaba de la conexión?~~ **Resuelta:** nuevo texto aprobado, centrado en el navegador (ver §4 Errores). | — |
+| ~~P9~~ | ~~¿Qué muestran los pasos 3 y 4 antes de HU-002 y HU-003?~~ **Resuelta (clase 6, D1):** solo su título y la navegación (ver R17). | — |
+| ~~P10~~ | ~~¿Cómo se navega entre pasos y qué textos usa la interfaz?~~ **Resuelta (clase 6, D2):** barra de pasos más Anterior y Siguiente, con los textos aprobados (ver R18 y la tabla de textos). | — |
 
 **No quedan preguntas abiertas.**
