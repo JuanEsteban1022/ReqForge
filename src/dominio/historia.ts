@@ -99,6 +99,13 @@ export async function guardarBorrador(
   return historia;
 }
 
+export type Paso = 1 | 2 | 3 | 4;
+
+// R15 y R16: se puede ir a cualquier paso; entrar al paso 4 exige tener elegido el tipo.
+export function puedeIrAlPaso(historia: Historia, paso: Paso): boolean {
+  return paso !== 4 || historia.tipo !== null;
+}
+
 // R2b: se cuentan caracteres visibles (grafemas) tras normalizar a NFC.
 // La interfaz usa limitarTitulo y la operación usa la misma regla para E1.
 function caracteresVisibles(texto: string): string[] {
