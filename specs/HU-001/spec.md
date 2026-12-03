@@ -194,7 +194,7 @@ Mensajes **aprobados** (P1). Los tests comparan el texto exacto.
 | ~~P6~~ | ~~¿Qué ve Carlos si falla el autoguardado (E4)?~~ **Resuelta:** aviso que no bloquea, sin pérdida de texto y sin reintentos en segundo plano (ver R6b). | — |
 | ~~P7~~ | ~~¿Cuáles son los pasos exactos del formulario?~~ **Resuelta:** 4 pasos, retroceso libre y avance libre salvo el tipo para el paso 4 (ver R14 a R16). | — |
 | ~~P8~~ | ~~¿Se cambia el texto de E4, que hablaba de la conexión?~~ **Resuelta:** nuevo texto aprobado, centrado en el navegador (ver §4 Errores). | — |
-| ~~P9~~ | ~~¿Qué muestran los pasos 3 y 4 antes de HU-002 y HU-003?~~ **Resuelta (clase 6, D1):** solo su título y la navegación (ver R17). | — |
-| ~~P10~~ | ~~¿Cómo se navega entre pasos y qué textos usa la interfaz?~~ **Resuelta (clase 6, D2):** barra de pasos más Anterior y Siguiente, con los textos aprobados (ver R18 y la tabla de textos). | — |
+| ~~P9~~ | ~~¿Qué muestran los pasos 3 y 4 antes de HU-002 y HU-003?~~ **Resuelta (decisión aprobada en la clase 6, 2026-12-02):** solo su título y la navegación (ver R17). | — |
+| ~~P10~~ | ~~¿Cómo se navega entre pasos y qué textos usa la interfaz?~~ **Resuelta (decisión aprobada en la clase 6, 2026-12-02; incluye los textos de la interfaz):** barra de pasos más Anterior y Siguiente, con los textos aprobados (ver R18 y la tabla de textos). | — |
 
 **No quedan preguntas abiertas.**
